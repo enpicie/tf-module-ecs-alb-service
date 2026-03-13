@@ -117,12 +117,5 @@ resource "aws_ecs_service" "this" {
   # force-deployment step.
   force_new_deployment = true
 
-  # Ignore task_definition changes so CI/CD pipelines can deploy new image
-  # revisions without Terraform reverting them on the next plan/apply.
-  # To redeploy via Terraform instead, remove this block and update var.image.
-  lifecycle {
-    ignore_changes = [task_definition]
-  }
-
   tags = var.tags
 }
