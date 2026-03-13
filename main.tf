@@ -112,6 +112,11 @@ resource "aws_ecs_service" "this" {
   # Ensure the listener rule exists before the service tries to register with it.
   depends_on = [aws_lb_listener_rule.this, aws_iam_role_policy_attachment.execution]
 
+  # Trigger a new deployment automatically whenever Terraform applies a change
+  # (e.g. a new task definition revision), without needing an external
+  # force-deployment step.
+  force_new_deployment = true
+
   # Ignore task_definition changes so CI/CD pipelines can deploy new image
   # revisions without Terraform reverting them on the next plan/apply.
   # To redeploy via Terraform instead, remove this block and update var.image.
